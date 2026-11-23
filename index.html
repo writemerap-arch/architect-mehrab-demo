@@ -10,14 +10,25 @@
 <meta property="og:title" content="Mehrab Studio | Architecture in Gujrat">
 <meta property="og:description" content="A Gujrat architecture studio. Move the sun, lift the floors and reshape a house on your own plot.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://writemerap-arch.github.io/architect-mehrab-demo/">
+<meta property="og:image" content="https://writemerap-arch.github.io/architect-mehrab-demo/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mehrab Studio: a jali-screened house at dusk in Gujrat">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://writemerap-arch.github.io/architect-mehrab-demo/og.jpg">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="preload" as="script" href="three.min.js">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 42%27%3E%3Crect width=%2732%27 height=%2742%27 fill=%27%230e0c0a%27/%3E%3Cpath d=%27M3 41V18C3 10 9 5 16 1c7 4 13 9 13 17v23%27 fill=%27none%27 stroke=%27%23c9a050%27 stroke-width=%272%27/%3E%3Cpath d=%27M16 15l1.6 2.2 2.7-.5-.5 2.7L22 21l-2.2 1.6.5 2.7-2.7-.5L16 27l-1.6-2.2-2.7.5.5-2.7L10 21l2.2-1.6-.5-2.7 2.7.5z%27 fill=%27%23d9774e%27/%3E%3C/svg%3E">
 <style>html{background:#0e0c0a;color-scheme:dark}body{margin:0}</style>
-</head>
-<body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Schibsted+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Gulzar&text=%D9%85%DB%81%D8%B1%D8%A7%D8%A8&display=swap" rel="stylesheet">
+</head>
+<body>
 <style>
 /* Layout concept: one fixed WebGL stage; sticky text panels float over it like title blocks on a drawing sheet.
    Condensed architectural lettering, mono for drawing annotations, a single brass accent. Committed dark look. */
@@ -109,7 +120,7 @@ p{margin:0}
 
 /* sticky stage sections */
 .tall{position:relative}
-#light{height:178vh}#anatomy{height:340vh}#plot{height:172vh}#process{height:380vh}#work{height:420vh}
+#light{height:150vh}#anatomy{height:260vh}#plot{height:150vh}#process{height:290vh}#work{height:420vh}
 .stick{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;isolation:isolate;overflow:hidden}
 .stick::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(12,10,8,.9) 0%,rgba(12,10,8,.62) 36%,rgba(12,10,8,0) 62%)}
 .panel{max-width:33rem;display:flex;flex-direction:column;gap:22px}
@@ -527,6 +538,46 @@ body.menu-open .top{transform:none}
 .btn.sm{min-height:42px;padding:11px 16px;font-size:.64rem}
 .btn[aria-disabled=true]{opacity:.6}
 @media(prefers-reduced-motion:reduce){.btn .ch,.btn::before,.btn::after{transition:none}.btn:hover .arr{animation:none}.menu.open a.l{animation:none;opacity:1;transform:none}}
+
+/* ================= v4: legibility · calm · brand consistency ================= */
+/* 11px floor for every mono note; tighter tracking so it still fits */
+.navbar a,.rail span,.tag b,.view,.copy,.note-c,.ctag,.cap small,.cap h3 em,.stats small,.mmeta small,.mchips span,.foot small,.hero-strip,
+.menu a.l small,.step .b em,.q cite,.scale,label,.autobtn,.tile .go,.svc span,.chip,.dock .t{font-size:max(.6875rem,11px);letter-spacing:.14em}
+.btn.sm{font-size:max(.6875rem,11px)}
+.q .sample{font-size:max(.6875rem,11px);background:var(--brick-hi);color:var(--ink);letter-spacing:.12em}
+.mark small{font-size:.58rem;letter-spacing:.28em}
+.eyebrow{font-size:.75rem;letter-spacing:.18em}
+.copy{min-height:32px;padding:6px 10px}
+/* facts: numerals as the brand's italic gesture */
+.facts{max-width:1180px}
+.facts b{font-family:var(--f-display);font-style:italic;font-weight:400;font-size:clamp(3.6rem,6.4vw,5.8rem);line-height:.9;letter-spacing:-.03em;color:var(--brass-hi);display:flex;align-items:flex-start;gap:10px}
+.facts b::first-letter{color:inherit}
+.facts b sup{font-family:var(--f-mono);font-style:normal;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:.55em;line-height:1}
+.facts span{font-size:1rem;color:#cfc6b6;max-width:28ch;margin-top:16px}
+/* project sheets: drawings fill a fixed 4:3 sheet */
+.track{height:auto;align-items:center}
+.intro{align-self:center;justify-content:center}
+.card{width:clamp(290px,32vw,460px);background:rgba(14,12,10,.86);backdrop-filter:none;-webkit-backdrop-filter:none}
+.art{flex:none;aspect-ratio:4/3}
+.art svg{inset:12% 8% 9%;width:84%;height:79%}
+@media(max-width:700px){.card{width:80vw}}
+/* contact: a calm, solid surface for the form */
+.contact{background:linear-gradient(180deg,rgba(12,10,8,0),rgba(12,10,8,.7) 18%,rgba(12,10,8,.93) 45%)}
+form{background:#17130f;backdrop-filter:none;-webkit-backdrop-filter:none}
+/* fewer blur layers over the live scene */
+.stats,.sun,.q,.btn.ghost,.btn.ghost:hover,.done,.sunchip{backdrop-filter:none;-webkit-backdrop-filter:none}
+.stats,.sun{background:rgba(14,12,10,.86)}
+.btn.ghost,.btn.ghost:hover{background:rgba(14,12,10,.62)}
+/* no dock any more: give the space back */
+@media(max-width:860px){.stick{padding-bottom:max(28px,calc(env(safe-area-inset-bottom,0px) + 28px))}}
+.foot{padding-bottom:max(40px,calc(env(safe-area-inset-bottom,0px) + 40px))}
+.toast{top:max(84px,calc(env(safe-area-inset-top,0px) + 84px))}
+/* cursor ring only where something can be clicked */
+.cur.on{opacity:0}.cur.on.big{opacity:.9}
+@media(max-width:860px){.hero .cta .btn{font-size:11px;letter-spacing:.1em}#plot .chip{font-size:11px}}
+@media(max-width:380px){.hero .cta{grid-template-columns:1fr}}
+/* grain costs compositing on phones */
+@media(pointer:coarse){body::after{display:none}}
 </style>
 
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -576,12 +627,6 @@ body.menu-open .top{transform:none}
 
 <div id="overlay" aria-hidden="true"></div>
 
-<div class="dock" id="dock">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
-  <span class="t" data-time>6:10 PM</span>
-  <input class="sunrange" type="range" min="0" max="1000" value="760" id="dockRange" aria-label="Time of day">
-  <button class="autobtn on" type="button" data-auto>Auto</button>
-</div>
 
 <main>
   <section id="hero" class="hero">
@@ -608,9 +653,9 @@ body.menu-open .top{transform:none}
       <p class="eyebrow">What we believe</p>
       <p class="big" id="bigtext">A Gujrat home has three jobs. Turn away a 45 degree June afternoon. Let the monsoon pass without a fuss. Hold four generations at one dinner table. We start there, and only then do we add beauty.</p>
       <div class="facts">
-        <div><b>45 °C</b><span>June afternoons every facade has to survive.</span></div>
-        <div><b>1 kanal = 20 marla</b><span>The unit of every plot we draw.</span></div>
-        <div><b>4 generations</b><span>One kitchen, one courtyard, one roof.</span></div>
+        <div><b>45<sup>°C</sup></b><span>A June afternoon in Gujrat. Every facade we draw has to survive it.</span></div>
+        <div><b>20<sup>marla</sup></b><span>In one kanal, the unit every plot here is sold in.</span></div>
+        <div><b>4<sup>generations</sup></b><span>Under one roof, around one kitchen and one courtyard.</span></div>
       </div>
     </div>
   </section>
@@ -1100,7 +1145,7 @@ function initScene(){
     const rr=S.r*camK*pf;
     const azr=(S.az+dragAz+mouse.x*2.5)*Math.PI/180;
     const tz=lerp(bzv,0,S.look),ty=S.ty*lerp(1,camK,S.look);
-    const sx=portrait?0:S.sx,sy=portrait?Math.min(.5,S.sx*1.2):0;
+    const sx=portrait?0:S.sx,sy=portrait?Math.min(.5,S.sx*1.2)*clamp(1-(innerHeight-740)*.0038,.3,1):0;
     const rx=Math.cos(azr),rz=-Math.sin(azr);
     const offX=-sx*rr*.42,offY=-sy*rr*.3;
     cam.position.set(Math.sin(azr)*rr+rx*offX,S.h*lerp(1,camK,S.look)*(1+(pf-1)*.7)+offY+mouse.y*1.2,tz+Math.cos(azr)*rr+rz*offX);
@@ -1164,6 +1209,8 @@ PROJECTS.forEach((p,i)=>{
   if(fine&&!reduce){c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*7+'deg');c.style.setProperty('--rx',(-(e.clientY-r.top)/r.height+.5)*6+'deg')});c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')})}
 });
 
+track.addEventListener('focusin',e=>{const c=e.target.closest('.card');if(!c||!geo.work)return;const st=c.closest('.stick');if(st)st.scrollLeft=0;
+  const [wt,wh]=geo.work;const want=clamp((c.offsetLeft+c.offsetWidth/2-innerWidth/2)/Math.max(1,geo.dist));scrollTo({top:wt+want*(wh-innerHeight),behavior:'auto'})});
 /* project sheet (dialog) */
 const modal=$('#modal');let cur_i=0,lastFocus=null;
 function fillProject(i){
@@ -1338,8 +1385,7 @@ function tick(now){
   /* nav state */
   let cs='hero';for(const id in geo.tops){if(geo.tops[id]<=y+innerHeight*.45)cs=id}
   railA.forEach(a=>a.classList.toggle('on',a.dataset.s===cs));navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cs));
-  $('#dock').classList.toggle('hide',(cs==='hero'&&y<30)||cs==='services'||cs==='proof');
-  $('.top').classList.toggle('solid',y>60);
+    $('.top').classList.toggle('solid',y>60);
   headerTick(y,sunUser!=null?sunUser:S.sun);
   prog.style.transform=`scaleX(${clamp(y/Math.max(1,document.documentElement.scrollHeight-innerHeight))})`;
 
