@@ -928,7 +928,6 @@ label.chk{min-height:44px}
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div class="cur" id="cur"></div>
 
 <script src="three.min.js"></script>
 <script>
@@ -1106,7 +1105,7 @@ function initScene(){
   const dashG=new THREE.PlaneGeometry(2.6,.2),dashM=new THREE.MeshBasicMaterial({color:0x6b6a62});
   const dashes=new THREE.InstancedMesh(dashG,dashM,90);const dm=new THREE.Matrix4(),q=new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI/2,0,0));
   for(let i=0;i<90;i++){dm.compose(new V3(-300+i*6.8,.05,0),q,new V3(1,1,1));dashes.setMatrixAt(i,dm)}roadG.add(dashes);
-  const lampPole=new THREE.CylinderGeometry(.07,.1,7,6),lampHead=new THREE.SphereGeometry(.34,8,6);
+  const lampPole=new THREE.CylinderGeometry(.07,.1,7,6),lampHead=new THREE.SphereGeometry(.2,8,6);
   for(let i=-10;i<=10;i++){const p=new THREE.Mesh(lampPole,mat.steel);p.position.set(i*15,3.5,-5.8);p.castShadow=true;roadG.add(p);const hd=new THREE.Mesh(lampHead,lampMat);hd.position.set(i*15,7.1,-5.4);roadG.add(hd)}
 
   /* building */
@@ -1184,7 +1183,7 @@ function initScene(){
     hemi.color.copy(top).lerp(hor,.55);hemi.groundColor.copy(hor).multiplyScalar(.25);hemi.intensity=e.m*(1-bp*.3);
     const glow=hr>19.5?1:Math.max(.1,1-sstep(4,34,el));
     mat.glass.emissiveIntensity=lerp(.14,1.7,glow);mat.neigh.emissiveIntensity=mat.far.emissiveIntensity=lerp(.05,1.1,glow);
-    lampMat.color.setRGB(lerp(.16,1,glow),lerp(.16,.72,glow),lerp(.15,.43,glow));
+    const lg=sstep(.55,.95,glow);lampMat.color.setRGB(lerp(.05,1,lg),lerp(.045,.72,lg),lerp(.04,.43,lg));
     poolMat.color.copy(top).lerp(hor,.5).multiplyScalar(.9);
     starMat.opacity=sstep(19.4,20.7,hr)*(1-bp);
     moteMat.opacity=(.18+.45*(1-glow))*(1-bp*.9);
