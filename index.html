@@ -578,6 +578,23 @@ form{background:#17130f;backdrop-filter:none;-webkit-backdrop-filter:none}
 @media(max-width:380px){.hero .cta{grid-template-columns:1fr}}
 /* grain costs compositing on phones */
 @media(pointer:coarse){body::after{display:none}}
+
+/* F01 · mono only for data; UI text in the text face, nothing under 12px */
+.navbar a{font-family:var(--f-body);font-size:.875rem;font-weight:500;letter-spacing:.005em;text-transform:none}
+.btn{font-family:var(--f-body);font-size:.9375rem;font-weight:500;letter-spacing:.005em;text-transform:none}
+.btn.sm{font-size:.875rem}
+@media(max-width:860px){.hero .cta .btn{font-size:.9375rem;letter-spacing:.005em}}
+label{font-family:var(--f-body);font-size:.8125rem;font-weight:500;letter-spacing:.01em;text-transform:none;color:#cbbda6}
+label.chk{font-size:.9375rem;font-weight:400}
+.chip,#plot .chip{font-family:var(--f-body);font-size:.875rem;font-weight:500;letter-spacing:.01em;text-transform:none}
+.autobtn,.copy{font-family:var(--f-body);font-size:.8125rem;font-weight:500;letter-spacing:.01em;text-transform:none}
+.ctag,.cap small,.stats small,.mmeta small,.foot small,.cap h3 em,.q .sample,.menu a.l small,.eyebrow{font-family:var(--f-body);font-size:.75rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.tile .go,.view,.step .b em,.q cite,.svc span,.toast,.skip,.note-c,.mchips span,.rail span{font-family:var(--f-body);font-size:.8125rem;font-weight:500;letter-spacing:.01em;text-transform:none}
+.q cite{font-size:.875rem;line-height:1.5}
+.stats b em{font-family:var(--f-mono);letter-spacing:0;font-size:.85rem}
+.ph.mono{font-family:var(--f-body);font-size:.9375rem;letter-spacing:0;text-transform:none;line-height:1.7}
+.hero-strip,.hint,.scale,.sun .read,.sunchip,.tag b,.step .n,.foot .mono,.tag.dim b{font-size:.75rem}
+.menu .foot-m{font-family:var(--f-body);letter-spacing:.01em;text-transform:none;font-size:.9375rem}
 </style>
 
 <canvas id="gl" aria-hidden="true"></canvas>
