@@ -595,6 +595,9 @@ label.chk{font-size:.9375rem;font-weight:400}
 .ph.mono{font-family:var(--f-body);font-size:.9375rem;letter-spacing:0;text-transform:none;line-height:1.7}
 .hero-strip,.hint,.scale,.sun .read,.sunchip,.tag b,.step .n,.foot .mono,.tag.dim b{font-size:.75rem}
 .menu .foot-m{font-family:var(--f-body);letter-spacing:.01em;text-transform:none;font-size:.9375rem}
+
+/* F02 · no kicker above section headings: the heading says what the section is */
+.sechead>div>h2,.panel>h2,.intro>h2,.faq h2{margin-top:0}
 </style>
 
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -649,7 +652,6 @@ label.chk{font-size:.9375rem;font-weight:400}
   <section id="hero" class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Architects in Gujrat, Punjab</p>
         <h1><span>Architecture for</span> <span>the long Punjab</span> <span>afternoon.</span></h1>
         <p class="lede hero-lede">Houses, plazas and workshops designed for the heat, the monsoon and the way Punjabi families live.</p>
         <div class="cta">
@@ -667,7 +669,6 @@ label.chk{font-size:.9375rem;font-weight:400}
 
   <section id="manifesto" class="manifesto">
     <div class="wrap">
-      <p class="eyebrow">What we believe</p>
       <p class="big" id="bigtext">A Gujrat home has three jobs. Turn away a 45 degree June afternoon. Let the monsoon pass without a fuss. Hold four generations at one dinner table. We start there, and only then do we add beauty.</p>
       <div class="facts">
         <div><b>45<sup>°C</sup></b><span>A June afternoon in Gujrat. Every facade we draw has to survive it.</span></div>
@@ -679,7 +680,6 @@ label.chk{font-size:.9375rem;font-weight:400}
 
   <section id="light" class="tall">
     <div class="stick"><div class="wrap"><div class="panel">
-      <p class="eyebrow">Light &amp; shade</p>
       <h2>The jali,<br><em>redrawn.</em></h2>
       <p class="lede">Punjab has always cooled its houses with perforated screens. We redraw the jali in concrete, brick and steel so it cuts glare, lets the breeze through and throws a new pattern across the floor every hour.</p>
       <div class="sun">
@@ -693,7 +693,6 @@ label.chk{font-size:.9375rem;font-weight:400}
 
   <section id="anatomy" class="tall">
     <div class="stick"><div class="wrap"><div class="panel">
-      <p class="eyebrow">Anatomy of a house</p>
       <h2>Every floor<br>has a <em>job.</em></h2>
       <p class="lede">Pull a Gujrat family home apart and each level answers a different part of daily life. Keep scrolling to lift the floors.</p>
     </div></div></div>
@@ -701,7 +700,6 @@ label.chk{font-size:.9375rem;font-weight:400}
 
   <section id="plot" class="tall">
     <div class="stick"><div class="wrap"><div class="panel">
-      <p class="eyebrow">Plot to massing</p>
       <h2>Start with<br><em>your plot.</em></h2>
       <p class="lede">Gujrat plots are sold in marla and kanal. Pick yours and the house reshapes: storeys, setbacks and garden follow the land.</p>
       <div class="chips" role="radiogroup" aria-label="Plot size" id="chips">
@@ -726,7 +724,6 @@ label.chk{font-size:.9375rem;font-weight:400}
     <div class="stick work-stick">
       <div class="track" id="track">
         <div class="intro">
-          <p class="eyebrow">Selected concepts</p>
           <h2>Six ways<br>to build<br><em>for Gujrat.</em></h2>
           <p class="lede">Concept projects that show the range: homes, a plaza, a workshop, a showroom and a mosque. Hover a sheet to redraw it.</p>
         </div>
@@ -736,7 +733,7 @@ label.chk{font-size:.9375rem;font-weight:400}
 
   <section id="services" class="flow">
     <div class="wrap">
-      <div class="sechead"><div><p class="eyebrow">What we do</p><h2>One studio,<br><em>six disciplines.</em></h2></div><p class="lede">Most Gujrat projects need more than a floor plan. We draw, furnish, plant and supervise under one roof, so there is one team to call when something changes on site.</p></div>
+      <div class="sechead"><div><h2>One studio,<br><em>six disciplines.</em></h2></div><p class="lede">Most Gujrat projects need more than a floor plan. We draw, furnish, plant and supervise under one roof, so there is one team to call when something changes on site.</p></div>
       <div class="svc-grid"><a class="tile" href="#contact" data-need="Architecture"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M6 44V16l14-8 14 8v28M6 44h28M14 44V30h12v14M40 44V24l10-6v26"/></svg><h3>Architecture</h3><p>Concept, 3D walkthrough, approval and construction drawings for houses, plazas, farmhouses and factories.</p><span class="go">Enquire →</span></a><a class="tile" href="#contact" data-need="Interior design"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M10 24V14a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v10M6 26a4 4 0 0 1 8 0v6h16v-6a4 4 0 0 1 8 0v12H6zM12 38v6M32 38v6"/></svg><h3>Interior design</h3><p>Layouts, joinery, lighting and finishes planned with the architecture, so the inside matches the outside.</p><span class="go">Enquire →</span></a><a class="tile" href="#contact" data-need="Landscape"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M22 6c8 0 14 6 14 13s-6 12-14 12S8 26 8 19 14 6 22 6zM22 31v14M14 45h16"/></svg><h3>Landscape</h3><p>Courtyards, lawns, water and shade trees placed for the sun path, not added at the end.</p><span class="go">Enquire →</span></a><a class="tile" href="#contact" data-need="Town planning"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M6 6h38v38H6zM6 25h38M25 6v38"/><circle cx="35" cy="15" r="4"/><path d="M12 12h8v7h-8zM12 31h8v7h-8z"/></svg><h3>Town planning</h3><p>Layouts for small housing societies and commercial plots: roads, parks, plot sizes and utilities.</p><span class="go">Enquire →</span></a><a class="tile" href="#contact" data-need="Furniture design"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M6 16h38v6H6zM12 22v22M38 22v22M12 32h26"/></svg><h3>Furniture design</h3><p>Bespoke pieces drawn with the room and made by Gujrat’s own furniture craftsmen.</p><span class="go">Enquire →</span></a><a class="tile" href="#contact" data-need="Architecture"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M12 8h26v38H12zM18 4h14v8H18zM18 24l5 5 9-10M18 38h14"/></svg><h3>Supervision &amp; sourcing</h3><p>Weekly site visits, material checks and supplier shortlists so what is built matches what is drawn.</p><span class="go">Enquire →</span></a></div>
       <div class="band" aria-label="Places we build"><div><span>Gujrat</span><b>◆</b><span>Lalamusa</span><b>◆</b><span>Kharian</span><b>◆</b><span>Sarai Alamgir</span><b>◆</b><span>Kunjah</span><b>◆</b><span>Jalalpur Jattan</span><b>◆</b><span>Jhelum</span><b>◆</b><span>Mandi Bahauddin</span><b>◆</b><span>Lahore</span><b>◆</b><span>Overseas Pakistanis</span><b>◆</b><span>Gujrat</span><b>◆</b><span>Lalamusa</span><b>◆</b><span>Kharian</span><b>◆</b><span>Sarai Alamgir</span><b>◆</b><span>Kunjah</span><b>◆</b><span>Jalalpur Jattan</span><b>◆</b><span>Jhelum</span><b>◆</b><span>Mandi Bahauddin</span><b>◆</b><span>Lahore</span><b>◆</b><span>Overseas Pakistanis</span><b>◆</b></div></div>
     </div>
@@ -744,7 +741,6 @@ label.chk{font-size:.9375rem;font-weight:400}
 
   <section id="process" class="tall">
     <div class="stick"><div class="wrap"><div class="panel" style="max-width:36rem">
-      <p class="eyebrow">How we work</p>
       <h2>From survey<br><em>to handover.</em></h2>
       <div class="steps" id="steps">
         <div class="step on"><span class="n">01</span><h3>Site &amp; brief</h3><div class="b"><p>We measure the plot, read the sun path and sit with the family. Who wakes first, where guests are received, who cooks for how many.</p><em>You get: measured survey, sun-path diagram</em></div></div>
@@ -758,14 +754,14 @@ label.chk{font-size:.9375rem;font-weight:400}
 
   <section id="proof" class="flow">
     <div class="wrap">
-      <div class="sechead"><div><p class="eyebrow">What clients tell us</p><h2>The render you<br>approve is the<br><em>house we build.</em></h2></div><p class="lede">That promise is the whole job. Real client quotes, names and photographs replace the sample copy below before this goes live.</p></div>
+      <div class="sechead"><div><h2>The render you<br>approve is the<br><em>house we build.</em></h2></div><p class="lede">That promise is the whole job. Real client quotes, names and photographs replace the sample copy below before this goes live.</p></div>
       <div class="voices">
         <figure class="q"><span class="sample">Sample copy</span><blockquote>“The 3D we approved in the first meeting is the house we moved into. Nothing was quietly changed on site.”</blockquote><cite>Homeowner · Civil Lines, Gujrat<br>Placeholder quote</cite></figure>
         <figure class="q"><span class="sample">Sample copy</span><blockquote>“I run a business in Dubai. Weekly site photos and a video call every Sunday meant I never felt out of the loop.”</blockquote><cite>Overseas client · 1 kanal plot<br>Placeholder quote</cite></figure>
         <figure class="q"><span class="sample">Sample copy</span><blockquote>“Structure, electrical and plumbing were coordinated before tender. Far fewer arguments with the contractor.”</blockquote><cite>Developer · Bhimber Road<br>Placeholder quote</cite></figure>
       </div>
       <div class="faq">
-        <div><p class="eyebrow">Questions</p><h2>Before you<br><em>call us.</em></h2></div>
+        <div><h2>Before you<br><em>call us.</em></h2></div>
         <div>
           <details><summary>How is an architect’s fee decided?</summary><p>Usually as a percentage of construction cost or a rate per square foot of covered area. We quote in writing after the first site visit, once we know the plot, the brief and the level of finish.</p></details>
           <details><summary>How long does the design take?</summary><p>Indicatively, a 10 marla house takes three to four weeks for concept and 3D, then four to six weeks for approval and working drawings. Larger or commercial projects take longer.</p></details>
@@ -780,7 +776,6 @@ label.chk{font-size:.9375rem;font-weight:400}
 
   <section id="contact" class="contact">
     <div class="wrap">
-      <p class="eyebrow">Begin</p>
       <h2>Let’s draw<br><em>your plot.</em></h2>
       <div class="cgrid">
         <div>
