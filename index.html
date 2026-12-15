@@ -630,6 +630,35 @@ label.chk{font-size:.9375rem;font-weight:400}
 .band{white-space:normal}
 .band div{animation:none;flex-wrap:wrap;align-items:center;row-gap:12px;column-gap:26px;font-size:clamp(1.35rem,2.2vw,1.8rem)}
 .band .lead{font-family:var(--f-body);font-style:normal;font-size:.75rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--brass);margin-right:6px}
+
+/* F08 · motion table: ease-out, 150-300ms, explicit properties, hover motion only on fine pointers */
+.btn::before{transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.btn .ch{transition:transform .28s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i) * 9ms)}
+.btn::after{transition:opacity .18s cubic-bezier(.16,1,.3,1),transform .24s cubic-bezier(.16,1,.3,1)}
+.btn{transition:color .2s,border-color .2s,transform .25s cubic-bezier(.16,1,.3,1)}
+.btn:hover .arr{animation-duration:.36s}
+.mark svg{transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.step .b{transition:max-height .3s cubic-bezier(.65,0,.35,1)}
+.top{transition:transform .3s cubic-bezier(.16,1,.3,1),background-color .2s,padding .2s,box-shadow .2s}
+.rail span{transition:opacity .2s,transform .2s cubic-bezier(.16,1,.3,1)}
+.rail i{transition:background-color .2s,border-color .2s,transform .2s}
+.chip{transition:background-color .15s,border-color .15s,color .15s}
+.toast{transition:opacity .25s,transform .25s cubic-bezier(.16,1,.3,1)}
+.autobtn,.copy,.iconbtn{transition:border-color .15s,color .15s,transform .1s}
+.burger i{transition:transform .2s,opacity .2s,top .2s}
+.tile .go,.view{transition:opacity .2s,transform .2s cubic-bezier(.16,1,.3,1)}
+.sheet{transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.menu a.l{transition:color .2s,transform .2s cubic-bezier(.16,1,.3,1)}
+.menu a.l:hover{padding-left:0;transform:translateX(8px)}
+.navbar .ind{transition:left .3s cubic-bezier(.16,1,.3,1),width .3s cubic-bezier(.16,1,.3,1),opacity .2s}
+/* touch screens get colour changes only, no hover motion */
+@media (hover:none),(pointer:coarse){
+  .btn:hover::before{transform:scaleX(0)}
+  .btn:hover .ch,.btn:hover .arr,.btn:hover svg,.mark:hover svg,.foot a:hover,.menu a.l:hover{transform:none;animation:none}
+  .btn:hover::after{opacity:0;transform:scale(.92)}
+  .btn:hover{color:var(--ink)}.btn.ghost:hover{color:var(--paper)}
+  .card:hover .art svg path,.card:hover .art svg circle{animation:none}
+}
 </style>
 
 <canvas id="gl" aria-hidden="true"></canvas>
