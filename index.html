@@ -608,6 +608,15 @@ label.chk{font-size:.9375rem;font-weight:400}
 .svc-list .tile:hover{background:none}
 .svc-list .tile:hover h3,.svc-list .tile:focus-visible h3{color:var(--brass-hi);font-style:normal}
 @media(max-width:760px){.svc-list .tile{grid-template-columns:1fr;padding:24px 0}}
+
+/* F05 · one primary action in the hero, the second as a quiet text link */
+.hero .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px}
+.tlink{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-family:var(--f-body);font-size:.9375rem;font-weight:500;color:var(--paper);text-decoration:underline;text-decoration-color:var(--brass);text-decoration-thickness:1px;text-underline-offset:7px;transition:color .15s,text-decoration-color .15s}
+.tlink:hover{color:var(--brass-hi);text-decoration-color:var(--brass-hi)}
+.tlink:focus-visible{outline:2px solid var(--brass-hi);outline-offset:4px}
+.hero-strip{justify-content:space-between}
+@media(max-width:860px){.hero .cta{display:flex;flex-direction:column;align-items:stretch;gap:6px}.hero .cta .tlink{justify-content:center}}
+@media(max-width:420px){.hero-strip>span:first-child{display:flex}}
 </style>
 
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -666,11 +675,10 @@ label.chk{font-size:.9375rem;font-weight:400}
         <p class="lede hero-lede">Houses, plazas and workshops designed for the heat, the monsoon and the way Punjabi families live.</p>
         <div class="cta">
           <a class="btn" href="#contact">Start a project <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn ghost" href="#plot">Try the plot tool <span class="arr" aria-hidden="true">→</span></a>
+          <a class="tlink" href="#plot">Try the plot tool <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <div class="hero-strip mono">
-        <span>32.5742° N · 74.0754° E</span>
         <span class="hint"><i></i>Scroll to explore</span>
         <span class="hint-orbit">Drag the model to orbit</span>
       </div>
