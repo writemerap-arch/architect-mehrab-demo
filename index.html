@@ -617,6 +617,14 @@ label.chk{font-size:.9375rem;font-weight:400}
 .hero-strip{justify-content:space-between}
 @media(max-width:860px){.hero .cta{display:flex;flex-direction:column;align-items:stretch;gap:6px}.hero .cta .tlink{justify-content:center}}
 @media(max-width:420px){.hero-strip>span:first-child{display:flex}}
+
+/* F06 · a real tablet hero */
+@media(min-width:601px) and (max-width:980px){
+  .hero-copy{max-width:36rem}
+  .hero h1{font-size:clamp(3rem,7vw,4.3rem)}
+  .hero-lede{font-size:1.0625rem;max-width:36ch}
+  .hero .cta{flex-direction:row;align-items:center;gap:14px 30px}
+}
 </style>
 
 <canvas id="gl" aria-hidden="true"></canvas>
