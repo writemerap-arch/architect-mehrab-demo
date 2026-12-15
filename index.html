@@ -110,7 +110,7 @@ p{margin:0}
 /* manifesto */
 .manifesto{padding:30vh 0 24vh;background:linear-gradient(180deg,rgba(12,10,8,0),rgba(12,10,8,.74) 22%,rgba(12,10,8,.74) 78%,rgba(12,10,8,0))}
 .big{font-family:var(--f-display);font-weight:600;text-transform:uppercase;font-size:clamp(2.1rem,5.4vw,4.9rem);line-height:.98;max-width:19ch;margin:0 auto;text-align:left}
-.big .w{opacity:.16;transition:none}
+.big .w{opacity:.42;transition:none}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:12vh auto 0;max-width:1100px;border-top:1px solid var(--line)}
 .facts div{padding:26px 24px 0 0;border-right:1px solid var(--line);padding-left:24px}
 .facts div:first-child{padding-left:0}.facts div:last-child{border-right:0}
@@ -1443,7 +1443,7 @@ function tick(now){
 
   /* manifesto words */
   const br=big.getBoundingClientRect();
-  if(br.bottom>-100&&br.top<innerHeight+100){const prog=clamp((innerHeight*.86-br.top)/(br.height+innerHeight*.3));const n=wEls.length;wEls.forEach((w,i)=>{w.style.opacity=reduce?1:(.16+.84*clamp((prog*(n+5)-i)/3)).toFixed(3)})}
+  if(br.bottom>-100&&br.top<innerHeight+100){const prog=clamp((innerHeight*.86-br.top)/(br.height+innerHeight*.3));const n=wEls.length;wEls.forEach((w,i)=>{w.style.opacity=reduce?1:(.42+.58*clamp((prog*(n+5)-i)/3)).toFixed(3)})}
 
   /* horizontal work */
   const [wt,wh]=geo.work||[0,1],wp=clamp((y-wt)/Math.max(1,wh-innerHeight));
