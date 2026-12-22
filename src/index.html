@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mehrab Studio | Architecture in Gujrat</title>
+<meta name="description" content="Architecture, interiors, landscape and town planning in Gujrat, Punjab. Move the sun across a jali facade and reshape a house on your own marla or kanal plot.">
+<meta name="theme-color" content="#0e0c0a">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://writemerap-arch.github.io/architect-mehrab-demo/">
+<meta property="og:title" content="Mehrab Studio | Architecture in Gujrat">
+<meta property="og:description" content="Move the sun, lift the floors and reshape a house on your own plot.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://writemerap-arch.github.io/architect-mehrab-demo/">
+<meta property="og:image" content="https://writemerap-arch.github.io/architect-mehrab-demo/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A brick and jali house in Gujrat at golden hour">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/bodoni-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/schibsted.woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" href="assets/hero-wide.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="assets/hero-tall.webp" media="(max-aspect-ratio: 999/1000)" fetchpriority="high">
+<style>/*CSS*/</style>
+<script type="module" src="%APP%"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" class="defs" aria-hidden="true"><symbol id="mk" viewBox="0 0 32 42"><path d="M3 41V18C3 10 9 5 16 1c7 4 13 9 13 17v23"/><path d="M8 41V19c0-5 4-9 8-12 4 3 8 7 8 12v22"/><path class="st" d="M16 15l1.6 2.2 2.7-.5-.5 2.7L22 21l-2.2 1.6.5 2.7-2.7-.5L16 27l-1.6-2.2-2.7.5.5-2.7L10 21l2.2-1.6-.5-2.7 2.7.5z"/><path d="M1 41h30"/></symbol></svg>
+
+<div id="stage" aria-hidden="true">
+  <picture><source srcset="assets/hero-tall.webp" media="(max-aspect-ratio: 999/1000)"><img id="poster" src="assets/hero-wide.webp" alt="" width="1600" height="900" fetchpriority="high"></picture>
+  <canvas id="gl"></canvas>
+</div>
+
+<header class="top" id="top">
+  <a class="mark" href="#hero" aria-label="Mehrab Studio, top of page"><svg aria-hidden="true"><use href="#mk"/></svg><span>Mehrab</span><span class="ur" lang="ur">مہراب</span></a>
+  <nav class="nav" id="nav" aria-label="Sections"><span class="ind" aria-hidden="true"></span><a href="#work">Work</a><a href="#services">Services</a><a href="#plot">Plot tool</a><a href="#process">Process</a><a href="#faq">Questions</a></nav>
+  <div class="hdr-r"><a class="btn sm" href="#contact">Start a project</a><button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button></div>
+</header>
+<div class="menu" id="menu" inert>
+  <nav aria-label="Menu"><a href="#light">Light</a><a href="#anatomy">Anatomy</a><a href="#plot">Plot tool</a><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#faq">Questions</a><a href="#contact">Contact</a><p>Civil Lines, Gujrat</p></nav>
+</div>
+<div id="labels" aria-hidden="true"></div>
+
+<main id="main">
+  <section id="hero" class="hero live">
+    <div class="wrap">
+      <h1>Architecture for <em>the long Punjab</em> afternoon.</h1>
+      <div class="hero-side">
+        <p>Houses, plazas and workshops designed for the heat, the monsoon and the way Punjabi families live.</p>
+        <div class="cta"><a class="btn" href="#contact">Start a project</a><a class="tlink" href="#plot">Try your plot size</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="belief" class="belief paper">
+    <div class="wrap">
+      <h2>A Gujrat home has three jobs. We do those first, and only then add beauty.</h2>
+      <figure class="cutaway">%SECTION%</figure>
+      <ol class="jobs">
+        <li><h3>Turn away June</h3><p>At noon on 21 June the sun over Gujrat stands 81° high. A 0.9 m slab edge and a jali keep it off the glass. In December it drops to 34° and is let in to warm the rooms.</p></li>
+        <li><h3>Let the monsoon pass</h3><p>The plinth sits 0.75 m above the road. Roof water runs down one pipe to a recharge well in the garden, not into the lane.</p></li>
+        <li><h3>Seat four generations</h3><p>One kitchen and one long table on the ground floor, where grandparents do not climb and every breeze through the house passes by.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="light" class="tall live" style="--h:170">
+    <div class="stick"><div class="wrap"><div class="panel">
+      <h2>The jali, redrawn.</h2>
+      <p>Punjab has always cooled its houses with perforated screens. Ours are cast in concrete, so they cut the glare, pass the breeze and throw a new pattern across the floor every hour.</p>
+      <div class="sun">
+        <div class="sun-top"><output id="sunTime" for="sunRange">6:09 PM</output><span class="data" id="sunRead"></span></div>
+        <input id="sunRange" type="range" min="600" max="2200" step="1" aria-label="Time of day" aria-describedby="sunNote">
+        <div class="ticks data" aria-hidden="true"><span>6 AM</span><span>10</span><span>2 PM</span><span>6</span><span>10 PM</span></div>
+        <div class="sun-foot"><p id="sunNote" class="fine">Drag the sun. Angles are for Gujrat on 1 May.</p><button class="chip" id="sunAuto" type="button" hidden>Follow the scroll</button></div>
+      </div>
+    </div></div></div>
+  </section>
+
+  <section id="anatomy" class="tall live" style="--h:250">
+    <div class="stick"><div class="wrap"><div class="panel">
+      <h2>Every floor has a job.</h2>
+      <p>Pull a Gujrat family home apart and each level answers a different part of daily life. Keep scrolling to lift the floors.</p>
+    </div></div></div>
+  </section>
+
+  <section id="plot" class="tall live" style="--h:160">
+    <div class="stick"><div class="wrap"><div class="panel">
+      <h2>Start with your plot.</h2>
+      <p class="opt">Plots here are sold in marla and kanal. Pick yours and the house reshapes: storeys, setbacks and garden follow the land.</p>
+      <div class="seg" role="radiogroup" aria-label="Plot size" id="chips">
+        <button role="radio" data-p="5" type="button">5 marla</button><button role="radio" data-p="10" type="button">10 marla</button><button role="radio" data-p="20" type="button">1 kanal</button><button role="radio" data-p="40" type="button">2 kanal</button>
+      </div>
+      <dl class="stats" aria-live="polite">
+        <div><dt>Plot area</dt><dd id="stArea"></dd></div><div><dt>Frontage × depth</dt><dd id="stDim"></dd></div>
+        <div><dt>Storeys</dt><dd id="stF"></dd></div><div><dt>Bedrooms</dt><dd id="stB"></dd></div>
+        <div><dt>Open to the sky</dt><dd id="stO"></dd></div><div><dt>Suits</dt><dd id="stU"></dd></div>
+      </dl>
+      <p class="fine opt">Indicative massing for discussion. Real plans follow your survey and local byelaws. 1 marla = 272.25 ft².</p>
+    </div></div></div>
+  </section>
+
+  <section id="work" class="work paper">
+    <div class="wrap">
+      <div class="head"><h2>Nine ways to build for Gujrat.</h2><p>Concept projects, modelled and rendered by the studio, to show the range: homes, a plaza, a weaving shed, a showroom and a mosque.</p></div>
+      <div class="grid" id="grid">%WORK%</div>
+    </div>
+  </section>
+
+  <section id="services" class="services paper">
+    <div class="wrap">
+      <div class="svc-head"><h2>One studio, six disciplines.</h2><p>Most projects here need more than a floor plan. We draw, furnish, plant and supervise under one roof, so there is one team to call when something changes on site.</p></div>
+      <div class="register">
+        <a href="#contact" data-need="Architecture"><h3>Architecture</h3><p>Concept, 3D walkthrough, approval and construction drawings for houses, plazas, farmhouses and factories.</p></a>
+        <a href="#contact" data-need="Interior design"><h3>Interior design</h3><p>Layouts, joinery, lighting and finishes planned with the architecture, so the inside matches the outside.</p></a>
+        <a href="#contact" data-need="Landscape"><h3>Landscape</h3><p>Courtyards, lawns, water and shade trees placed for the sun path from the first sketch.</p></a>
+        <a href="#contact" data-need="Town planning"><h3>Town planning</h3><p>Layouts for small housing societies and commercial plots: roads, parks, plot sizes and utilities.</p></a>
+        <a href="#contact" data-need="Furniture design"><h3>Furniture design</h3><p>Bespoke pieces drawn with the room and made by Gujrat’s own furniture craftsmen.</p></a>
+        <a href="#contact" data-need="Architecture"><h3>Supervision and sourcing</h3><p>Weekly site visits, material checks and supplier shortlists, so what is built matches what is drawn.</p></a>
+        <p class="where"><b>Where we build</b> Gujrat, Lalamusa, Kharian, Sarai Alamgir, Kunjah, Jalalpur Jattan, Jhelum, Mandi Bahauddin and Lahore, and for Pakistanis living abroad.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="tall live" style="--h:420">
+    <div class="stick"><div class="wrap"><div class="panel">
+      <h2>From survey to handover.</h2>
+      <ol class="steps" id="steps">
+        <li class="on"><h3>Site and brief</h3><div><p>We measure the plot, read the sun path and sit with the family. Who wakes first, where guests are received, who cooks for how many.</p><p class="get">You get a measured survey and a sun-path diagram.</p></div></li>
+        <li><h3>Concept and massing</h3><div><p>Two massing options in 3D, walked through on screen with you. Orientation, shade and privacy are settled before any drawings.</p><p class="get">You get two 3D options and a budget range.</p></div></li>
+        <li><h3>Drawings and approvals</h3><div><p>Architectural, structural and services drawings, coordinated and prepared for the local building authority.</p><p class="get">You get an approval set and a tender set.</p></div></li>
+        <li><h3>Site supervision</h3><div><p>Regular visits through excavation, structure and finishes. We check levels, materials and joints against the drawings.</p><p class="get">You get site reports and a handover file.</p></div></li>
+      </ol>
+    </div></div></div>
+  </section>
+
+  <section id="promise" class="promise ink">
+    <div class="wrap">
+      <div class="head"><h2>The drawing you approve is the house we build.</h2><p>Drag across to go from the coordinated drawing to the finished house. Same camera, same levels, nothing quietly changed on site.</p></div>
+      <div class="cmp" id="cmp" style="--x:50%">
+        <img src="assets/work/cmp-render-1600.webp" srcset="assets/work/cmp-render-800.webp 800w, assets/work/cmp-render-1600.webp 1600w" sizes="(max-width:1500px) 94vw, 1400px" width="1600" height="900" loading="lazy" decoding="async" alt="The finished house in late afternoon light">
+        <img class="over" src="assets/work/cmp-drawing-1600.webp" srcset="assets/work/cmp-drawing-800.webp 800w, assets/work/cmp-drawing-1600.webp 1600w" sizes="(max-width:1500px) 94vw, 1400px" width="1600" height="900" loading="lazy" decoding="async" alt="The same view as a line drawing">
+        <input type="range" min="0" max="100" value="50" step=".5" aria-label="Compare drawing and finished house"><i aria-hidden="true"></i>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq ink">
+    <div class="wrap">
+      <h2>Before you call us.</h2>
+      <div>
+        <details name="faq" open><summary>How is an architect’s fee decided?</summary><p>Usually as a percentage of construction cost or a rate per square foot of covered area. We quote in writing after the first site visit, once we know the plot, the brief and the level of finish.</p></details>
+        <details name="faq"><summary>How long does the design take?</summary><p>Indicatively, a 10 marla house takes three to four weeks for concept and 3D, then four to six weeks for approval and working drawings. Larger or commercial projects take longer.</p></details>
+        <details name="faq"><summary>Do you handle building approvals?</summary><p>Yes. We prepare the drawings and submission for the local building authority and answer their objections, so you are not running between offices.</p></details>
+        <details name="faq"><summary>I live abroad. Can you manage the build?</summary><p>Yes. We run the project over video calls and WhatsApp, with weekly site photos, a written report and a sign-off before each payment stage.</p></details>
+        <details name="faq"><summary>Will you supervise construction?</summary><p>Yes. We visit weekly, check levels, reinforcement and materials, and keep a site diary you can read at any time.</p></details>
+        <details name="faq"><summary>Can you renovate an existing house?</summary><p>Yes. We measure what is there, keep what is sound and redraw the rest, often adding a floor, a jali front or a courtyard.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact live">
+    <div class="wrap">
+      <div class="c-left">
+        <h2>Let’s draw <em>your plot.</em></h2>
+        <p>Tell us the plot size and where it sits. We reply within 24 hours on working days with a site-visit time.</p>
+        <a class="btn" href="https://wa.me/923000000000?text=Hello%20Mehrab%20Studio%2C%20I%20have%20a%20plot%20in%20Gujrat%20and%20would%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <dl class="reach"><div><dt>Phone</dt><dd><span id="phoneTxt">+92 300 0000000</span><button type="button" data-copy="#phoneTxt">Copy</button></dd></div><div><dt>Email</dt><dd><span id="mailTxt">hello@example.com</span><button type="button" data-copy="#mailTxt">Copy</button></dd></div><div><dt>Studio</dt><dd>Civil Lines, Gujrat. Mon to Sat, 10 to 6</dd></div></dl>
+        <p class="fine">Placeholder contact details.</p>
+      </div>
+      <div class="c-form">
+        <form id="form" novalidate>
+          <label>Your name<input id="fName" type="text" autocomplete="name" aria-describedby="eName" required><span class="err" id="eName"></span></label>
+          <label>Phone or WhatsApp<input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0300 1234567" aria-describedby="ePhone" required><span class="err" id="ePhone"></span></label>
+          <label>What do you need<select id="fNeed"><option>Architecture</option><option>Interior design</option><option>Landscape</option><option>Town planning</option><option>Furniture design</option><option>Not sure yet</option></select></label>
+          <label>Plot size<select id="fPlot"><option>5 marla</option><option>10 marla</option><option selected>1 kanal</option><option>2 kanal or more</option><option>Commercial plot</option><option>Not sure yet</option></select></label>
+          <label class="full">Where is the plot<input id="fArea" type="text" placeholder="Civil Lines, GT Road, Kunjah…"></label>
+          <label class="full">Anything we should know<textarea id="fMsg" rows="3" placeholder="Family size, budget range, must-have rooms"></textarea></label>
+          <label class="chk full"><input id="fAbroad" type="checkbox"> I live abroad and will manage the project remotely</label>
+          <button class="btn full" type="submit" id="fSubmit">Request a consultation</button>
+        </form>
+        <div class="done" id="done" hidden role="status"><h3>Thank you, <span id="doneName"></span>.</h3><p id="doneTxt"></p><p class="fine">This is a concept site, so nothing was actually sent.</p><button class="btn ghost" type="button" id="again">Send another</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot ink"><div class="wrap">
+  <div class="f-mark"><svg aria-hidden="true"><use href="#mk"/></svg><b>Mehrab Studio</b><span class="ur" lang="ur">مہراب</span></div>
+  <nav aria-label="Footer"><a href="#work">Work</a><a href="#services">Services</a><a href="#plot">Plot tool</a><a href="#process">Process</a><a href="#faq">Questions</a><a href="brand.html">Brand guide</a></nav>
+  <p class="fine">© Mehrab Studio. Placeholder name, projects and figures. A concept site prepared as a design sample.</p>
+</div></footer>
+
+<dialog id="sheet" aria-labelledby="sTitle"><div class="s-in">
+  <div class="s-img"><img id="sImg" alt="" width="1400" height="933"></div>
+  <div class="s-body"><h3 id="sTitle"></h3><p id="sOv"></p><dl id="sMeta"></dl><div class="s-act"><a class="btn" id="sCta" href="#contact">Discuss one like it</a><span><button type="button" class="ib" id="sPrev" aria-label="Previous project">←</button><button type="button" class="ib" id="sNext" aria-label="Next project">→</button></span></div></div>
+  <button type="button" class="ib x" id="sClose" aria-label="Close">×</button>
+</div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
