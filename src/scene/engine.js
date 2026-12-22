@@ -42,10 +42,10 @@ function key(alt) {
 const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
 
 export class Engine {
-  constructor(canvas, { shadow = 2048, sky = 1024, samples = 48, dpr = 1.5, msaa = 4, preserve = false } = {}) {
+  constructor(canvas, { shadow = 2048, sky = 1024, samples = 48, dpr = 2, moveDpr = 1.5, maxPx = 6.5e6, msaa = 4, preserve = false } = {}) {
     const r = this.r = new WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: preserve, stencil: false, depth: false });
     r.toneMapping = NoToneMapping; r.outputColorSpace = LinearSRGBColorSpace; r.shadowMap.enabled = true; r.shadowMap.type = PCFShadowMap; r.shadowMap.autoUpdate = false; r.autoClear = true; r.info.autoReset = false;
-    this.mirQ = shadow > 1024 ? .4 : .25; this.samples = samples; this.dpr = dpr; this.msaa = msaa; this.n = -1; this.scale = 1; this.exposure = 1; this.radius = 30;
+    this.mirQ = shadow > 1024 ? .4 : .25; this.samples = samples; this.dpr = dpr; this.msaa = msaa; this.n = -1; this.scale = 1; this.maxPx = maxPx; this.moveDpr = moveDpr; this.exposure = 1; this.radius = 30;
     this.scene = new Scene(); this.cam = new PerspectiveCamera(32, 1, .5, 1600);
     this.view = { x: 0, y: 0, z: 30, tx: 0, ty: 3, tz: 0, sx: 0, sy: 0, fov: 32 };
     this.sun = new DirectionalLight(0xffffff, 3); this.dome = new DirectionalLight(0xffffff, 1); this.hemi = new HemisphereLight(0xffffff, 0x554433, 1);
@@ -79,9 +79,9 @@ export class Engine {
     });
   }
 
-  size(w, h) { this.w = w; this.h = h; this.r.setPixelRatio(this.dpr); this.r.setSize(w, h, false); const W = Math.round(w * this.dpr), H = Math.round(h * this.dpr); this.W = W; this.H = H;
-    for (const t of [this.rt, this.one, this.acc]) t.setSize(W, H); this.g1.setSize(Math.ceil(W / 8), Math.ceil(H / 8)); this.g2.setSize(Math.ceil(W / 24), Math.ceil(H / 24)); this.mir.setSize(Math.round(W * this.mirQ), Math.round(H * this.mirQ)); this.mOut.uniforms.px.value.set(W, H, 1 / W, 1 / H); this.touch(); }
-  setDpr(d) { this.dpr = d; this.size(this.w, this.h); }
+  // Two resolutions: the finished picture (W x H, always the screen's own) and the moving one (MW x MH).
+  size(w, h) { this.w = w; this.h = h; const d = Math.max(1, Math.min(this.dpr, Math.sqrt(this.maxPx / (w * h)))), md = Math.min(d, this.moveDpr); this.r.setPixelRatio(d); this.r.setSize(w, h, false); this.W = Math.round(w * d); this.H = Math.round(h * d);
+    for (const t of [this.one, this.acc]) t.setSize(this.W, this.H); const W = this.MW = Math.round(w * md), H = this.MH = Math.round(h * md); this.rt.setSize(W, H); this.g1.setSize(Math.ceil(W / 8), Math.ceil(H / 8)); this.g2.setSize(Math.ceil(W / 24), Math.ceil(H / 24)); this.mir.setSize(Math.round(W * this.mirQ), Math.round(H * this.mirQ)); this.mOut.uniforms.px.value.set(W, H, 1 / W, 1 / H); this.touch(); }
   touch(shadows = false) { this.n = -1; if (shadows) this.stale = true; }
 
   light(hour, bp = 0) {
@@ -121,13 +121,15 @@ export class Engine {
     const r = this.r, k = this.k, bpDim = 1 - .55 * this.bp;
     if (this.n >= this.samples) return false;
     r.info.reset();
+    if (this.n === 0 && this.soft) { this.n = -1; this.full = true; }
     if (this.n < 0) {
+      const q = this.full ? 1 : this.scale; this.soft = q < 1; this.full = false;
       this.camera();
       if (this.stale) { this.aim(this.sun, this.sunDir); this.aim(this.dome, new Vector3(.18, 1, .3).normalize()); r.shadowMap.needsUpdate = true; this.stale = false; }
       this.fresh = true; this.sun.intensity = k.i * bpDim; this.dome.color.copy(this.domeC); this.dome.intensity = k.s * 1.05; this.hemi.intensity = k.s * 1.75;
-      this.mirror(); { const q = this.scale, a = Math.round(this.W * q), b = Math.round(this.H * q); this.rt.viewport.set(0, 0, a, b); this.rt.scissor.set(0, 0, a, b); this.rt.scissorTest = q < 1; this.mOut.uniforms.q.value = q; } r.setRenderTarget(this.rt); r.render(this.scene, this.cam);
+      this.mirror(); { const a = Math.round(this.MW * q), b = Math.round(this.MH * q); this.rt.viewport.set(0, 0, a, b); this.rt.scissor.set(0, 0, a, b); this.rt.scissorTest = q < 1; this.mOut.uniforms.q.value = q; } r.setRenderTarget(this.rt); r.render(this.scene, this.cam);
       this.n = 0; this.mOut.uniforms.k.value = 0;
-      this.glow = env.uGlow.value > .2 && this.bp < .9; if (this.glow) { const g = this.mGlow.uniforms, q = this.scale; g.t.value = this.rt.texture; g.q.value = q; g.k.value = .6; g.d.value.set(5 / this.W, 5 / this.H, 1 / this.W, 1 / this.H); this.pass(this.mGlow, this.g1); g.t.value = this.g1.texture; g.q.value = 1; g.k.value = 0; g.d.value.set(24 / this.W, 24 / this.H, 4 / this.W, 4 / this.H); this.pass(this.mGlow, this.g2); }
+      this.glow = env.uGlow.value > .2 && this.bp < .9; if (this.glow) { const g = this.mGlow.uniforms; g.t.value = this.rt.texture; g.q.value = q; g.k.value = .6; g.d.value.set(5 / this.MW, 5 / this.MH, 1 / this.MW, 1 / this.MH); this.pass(this.mGlow, this.g1); g.t.value = this.g1.texture; g.q.value = 1; g.k.value = 0; g.d.value.set(24 / this.MW, 24 / this.MH, 4 / this.MW, 4 / this.MH); this.pass(this.mGlow, this.g2); }
     } else {
       const i = ++this.n, a = halton(i, 2), b = halton(i, 3), c = halton(i, 5), d = halton(i, 7);
       this.camera(halton(i, 11) - .5, halton(i, 13) - .5);
@@ -139,7 +141,7 @@ export class Engine {
       this.dome.intensity = k.s * 5.2; this.hemi.intensity = k.s * .46; this.sun.intensity = k.i * bpDim;
       r.shadowMap.needsUpdate = true; r.setRenderTarget(this.one); r.render(this.scene, this.cam);
       this.mBlend.uniforms.a.value = 1 / i; this.pass(this.mBlend, this.acc); this.stale = true;
-      const m = Math.min(this.samples, 48); this.mOut.uniforms.k.value = clamp((i - m * .22) / (m * .55));
+      const m = Math.min(this.samples, 48); this.mOut.uniforms.k.value = clamp((i - m * .14) / (m * .4));
     }
     const o = this.mOut.uniforms; o.ex.value = lerp(this.exposure, 1.25, this.bp); o.bloom.value = this.glow ? env.uGlow.value * (1 - this.bp) : 0; o.bpk.value = this.bp; this.pass(this.mOut, null);
     return true;

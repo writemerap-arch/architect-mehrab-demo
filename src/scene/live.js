@@ -3,8 +3,8 @@ import { Engine, solar } from './engine.js';
 import { buildLive, FP, H, PL, SPREAD } from './house.js';
 import { drawing } from './materials.js';
 
-export function createLive(canvas, { phone = false, dpr = 1.5, samples = 48, shadow, sky, msaa = 4, preserve = false } = {}) {
-  const e = new Engine(canvas, { dpr, samples, shadow: shadow || (phone ? 1024 : 2048), sky: sky || (phone ? 512 : 1024), msaa, preserve }), h = buildLive(e.scene, { phone });
+export function createLive(canvas, { phone = false, dpr = 2, moveDpr, maxPx, samples = 48, shadow, sky, msaa = 4, preserve = false } = {}) {
+  const e = new Engine(canvas, { dpr, moveDpr, maxPx, samples, shadow: shadow || (phone ? 1024 : 2048), sky: sky || (phone ? 512 : 1024), msaa, preserve }), h = buildLive(e.scene, { phone });
   e.water = h.water; e.mirHide = h.mirHide; e.radius = 27; let last = {}; const near = (a, b, t) => a !== undefined && Math.abs(a - b) < t;
   /** s: az r h ty sx sy fov look explode F w d sx_ sz hour bp clay sweep envBp */
   function apply(s) {

@@ -66,22 +66,22 @@ let tagsOn = false; function labels() {
 }
 
 /* ---------- loop: runs only while something changes ---------- */
-let L = null, running = false, last = 0, changed = 0, mx = 0, my = 0, cx = 0, cy = 0, seen = false, slow = 16, frames = 0;
+let L = null, running = false, last = 0, changed = 0, seen = false, slow = 16, frames = 0;
 const steps = $$('#steps li'), top = $('#top'), navA = $$('#nav a'), ind = $('#nav .ind'); let lastY = scrollY, stepOn = 0, onA = null;
 function wake() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } }
 function tick(now) {
   const dt = Math.min(.05, (now - last) / 1000), raw = now - last; last = now; const y = scrollY; ui(y); let busy = false;
   const was = visible; visible = spots.some(s => s.live && s.b > y + 2 && s.t < y + vh - 2) && !sheet.open;
   if (L && visible) {
-    if (!dragging && dragAz) { dragAz *= Math.exp(-dt * 1.6); if (Math.abs(dragAz) < .02) dragAz = 0; } if (fine && !reduce) { cx += (mx - cx) * (1 - Math.exp(-dt * 4)); cy += (my - cy) * (1 - Math.exp(-dt * 4)); }
+    if (!dragging && dragAz) { dragAz *= Math.exp(-dt * 1.6); if (Math.abs(dragAz) < .02) dragAz = 0; }
     target(y); const snap = !was || !seen || reduce, a = snap ? 1 : 1 - Math.exp(-dt * 7), b = reduce ? 1 : 1 - Math.exp(-dt * 5); let d = 0;
-    for (const n of KEYS) { const e = T[n] - S[n]; S[n] = Math.abs(e) < .0004 * (1 + Math.abs(T[n])) || snap ? T[n] : S[n] + e * a; d += Math.abs(T[n] - S[n]); } for (const n in Pt) { const e = Pt[n] - (Pl[n] ?? Pt[n]); Pl[n] = Math.abs(e) < .002 ? Pt[n] : Pl[n] + e * b; d += Math.abs(Pt[n] - Pl[n]); }
-    const px = Math.abs(cx) < .002 ? 0 : cx, s = { ...S, ...Pl, F: Math.min(S.F, Pl.F), az: S.az + px * 1.6 * (1 - S.look), h: S.h * (1 - .0) - cy * .25 * (1 - S.look) }; if (S.look > .01) { const z = lerp(1, clamp(Math.sqrt(Pl.w * Pl.d / 506), .74, 1.42), S.look); s.r *= z; s.h *= z; }
+    for (const n of KEYS) { const e = T[n] - S[n]; S[n] = Math.abs(e) < .0012 * (1 + Math.abs(T[n])) || snap ? T[n] : S[n] + e * a; d += Math.abs(T[n] - S[n]); } for (const n in Pt) { const e = Pt[n] - (Pl[n] ?? Pt[n]); Pl[n] = Math.abs(e) < .002 ? Pt[n] : Pl[n] + e * b; d += Math.abs(Pt[n] - Pl[n]); }
+    const s = { ...S, ...Pl, F: Math.min(S.F, Pl.F) }; if (S.look > .01) { const z = lerp(1, clamp(Math.sqrt(Pl.w * Pl.d / 506), .74, 1.42), S.look); s.r *= z; s.h *= z; }
     seen = true; const moved = L.apply(s); if (moved) { changed = now; labels(); } sunUI(S.hour); const settled = now - changed > 130;
-    if (moved || L.engine.n < 0 || settled) busy = L.frame() || busy; if (moved || d > 0 || !settled || dragAz) busy = true; if (fine && !reduce && Math.abs(mx - cx) + Math.abs(my - cy) > .004) busy = true;
-    // keep motion smooth on any device: trade internal resolution while moving, never at rest
-    if (moved && raw < 250) { slow = slow * .8 + raw * .2; if (++frames > 6) { const q = L.engine.scale; if (slow > 21 && q > .5) { L.engine.scale = Math.max(.5, q * .88); frames = 0; } else if (slow < 12 && q < 1) { L.engine.scale = Math.min(1, q * 1.08); frames = 0; } else if (slow > 34 && L.engine.dpr > .9) { L.engine.setDpr(Math.max(.85, L.engine.dpr * .85)); frames = -10; busy = true; } } }
-    if (!moved && L.engine.n === 5 && raw > 70) L.engine.samples = 14;
+    if (moved || L.engine.n < 0 || settled) busy = L.frame() || busy; if (moved || d > 0 || !settled || dragAz) busy = true;
+    // Keep motion smooth on slower devices by easing the moving picture's resolution, and always
+    // climb back when there is headroom. The still picture is never affected.
+    if (moved && raw < 250) { slow = slow * .88 + raw * .12; frames++; const q = L.engine.scale; if (slow > 27 && frames > 12 && q > .7) { L.engine.scale = Math.max(.7, q - .1); frames = 0; } else if (slow < 19.5 && frames > 40 && q < 1) { L.engine.scale = Math.min(1, q + .1); frames = 0; } }
   } else if (was && !visible) tags.concat(dims).forEach(e => { e.style.opacity = 0; });
   if (busy) requestAnimationFrame(tick); else running = false;
 }
@@ -95,7 +95,7 @@ addEventListener('scroll', wake, { passive: true });
 
 /* ---------- pointer ---------- */
 let dragging = false, x0 = 0;
-if (fine) { addEventListener('pointermove', e => { mx = e.clientX / vw * 2 - 1; my = e.clientY / vh * 2 - 1; if (dragging) { dragAz = clamp(dragAz - (e.clientX - x0) * .12, -38, 38); x0 = e.clientX; } if (visible) wake(); }, { passive: true });
+if (fine) { addEventListener('pointermove', e => { if (!dragging) return; dragAz = clamp(dragAz - (e.clientX - x0) * .12, -38, 38); x0 = e.clientX; wake(); }, { passive: true });
   $('#main').addEventListener('pointerdown', e => { if (e.button || !e.target.closest('.live') || e.target.closest('a,button,input,select,textarea,label,form,.panel,h1,p,dl')) return; dragging = true; x0 = e.clientX; root.style.cursor = 'grabbing'; e.preventDefault(); }); addEventListener('pointerup', () => { dragging = false; root.style.cursor = ''; wake(); }); }
 const nav = $('#nav'); let hovering = false; function mark(a) { if (!a) { ind.style.opacity = 0; return; } ind.style.opacity = 1; ind.style.width = a.offsetWidth + 'px'; ind.style.transform = `translateX(${a.offsetLeft}px)`; }
 navA.forEach(a => a.addEventListener('pointerenter', () => { hovering = true; mark(a); })); nav.addEventListener('pointerleave', () => { hovering = false; mark(onA); });
@@ -127,7 +127,7 @@ let rt; const resized = () => { layout(); if (L) { L.size(vw, $('#gl').clientHei
 async function boot() {
   if (navigator.connection?.saveData) return; const phone = Math.min(innerWidth, innerHeight) < 760, weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3;
   try {
-    const { createLive } = await import('./scene/live.js'), cv = $('#gl'); L = createLive(cv, { phone: phone || weak, dpr: Math.min(devicePixelRatio || 1, phone ? 1.6 : weak ? 1.1 : 1.5), samples: phone || weak ? 24 : 40 }); L.engine.scale = phone || weak ? .7 : .85; L.size(vw, cv.clientHeight);
+    const { createLive } = await import('./scene/live.js'), cv = $('#gl'); L = createLive(cv, { phone: phone || weak, dpr: Math.min(devicePixelRatio || 1, phone ? 2.5 : 2), moveDpr: weak ? 1.25 : 1.5, maxPx: phone ? 2.6e6 : 6.5e6, samples: phone || weak ? 36 : 56 }); L.engine.scale = 1; L.size(vw, cv.clientHeight);
     target(scrollY); Object.assign(S, T); Object.assign(Pl, Pt); L.apply({ ...S, ...Pl }); await L.engine.r.compileAsync?.(L.engine.scene, L.engine.cam); shownHour = -1; seen = true; wake(); requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('gl-on')));
     cv.addEventListener('webglcontextlost', e => { e.preventDefault(); root.classList.remove('gl-on'); L = null; });
   } catch (e) { console.warn('3D view unavailable, showing the still image.', e); L = null; }
